@@ -14,6 +14,7 @@ public class AppConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(loginInterceptor).addPathPatterns("/**")
                 .excludePathPatterns("/user/login",
+                        "/user/register",
                         "/css/**", "/js/**", "/pic/**",
                         "/blog-editormd/**",
                         "/*.html", "/favicon.ico");

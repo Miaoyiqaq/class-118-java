@@ -8,11 +8,13 @@
 
 .login-dialog{
     width: 350px;
-    height: 300px;
+    min-height: 300px;
+    height: auto;
     background-color:rgba(255,255,255,0.8);
     padding-top: 20px;
+    padding-bottom: 20px;
     border-radius: 10px;
-    
+    box-sizing: border-box;
 }
 .login-dialog h3{
     text-align: center;
@@ -20,7 +22,7 @@
 }
 .login-dialog .row{
     width: 280px;
-    height: 40px;
+    min-height: 40px;
     margin: 10px auto;
     display: flex;
     justify-content: space-between;
@@ -28,18 +30,58 @@
 
 }
 
+.login-dialog .row>span{
+    width: 72px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.login-dialog .row>span .required{
+    color: #e53935;
+    font-style: normal;
+    margin-right: 2px;
+}
+
 .login-dialog .row>input{
-    width: 220px;
+    width: 203px;
     height: 35px;
     border-radius: 5px;
     border: none;
     outline: none;
     padding-left: 10px;
+    box-sizing: border-box;
 }
-.login-dialog #submit{
+
+.login-dialog .row>input::placeholder{
+    color: #bbb;
+    font-size: 12px;
+}
+
+.login-dialog #submit,
+.login-dialog #registerSubmit{
     width: 280px;
     height: 40px;
     background-color: green;
     color: white;
     border: none;
+    cursor: pointer;
+}
+
+.login-dialog #registerSubmit{
+    background-color: #2e7d32;
+}
+
+.login-dialog .switch-row{
+    justify-content: center;
+    margin-top: 0;
+}
+
+.login-dialog .switch-row a{
+    color: #2e7d32;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.login-dialog .switch-row a:hover{
+    text-decoration: underline;
 }

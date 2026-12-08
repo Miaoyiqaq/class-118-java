@@ -9,7 +9,7 @@ spring:
     nacos:
       discovery:
         server-addr: 101.34.79.17:8848
-        cluster-name: WH
+#        cluster-name: WH
 #        ephemeral: false 是否临时实例
 #        namespace: 5b4d0693-0261-4baf-bf3b-9dfafb35ece6
     #开启nacos的负载均衡

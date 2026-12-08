@@ -22,7 +22,8 @@
     </div>
 
     <div class="container-login">
-        <div class="login-dialog">
+        <!-- 登录 -->
+        <div class="login-dialog" id="login-dialog">
             <h3>登陆</h3>
             <div class="row">
                 <span>用户名</span>
@@ -35,7 +36,36 @@
             <div class="row">
                 <button id="submit" onclick="login()">登录</button>
             </div>
+            <div class="row switch-row">
+                <a href="javascript:;" onclick="showRegister()">没有账号？立即注册</a>
+            </div>
+        </div>
 
+        <!-- 注册 -->
+        <div class="login-dialog" id="register-dialog" style="display: none;">
+            <h3>注册</h3>
+            <div class="row">
+                <span><i class="required">*</i>用户名</span>
+                <input type="text" name="reg-username" id="reg-username" maxlength="10">
+            </div>
+            <div class="row">
+                <span><i class="required">*</i>密码</span>
+                <input type="password" name="reg-password" id="reg-password" maxlength="20">
+            </div>
+            <div class="row">
+                <span>GitHub</span>
+                <input type="text" name="reg-github" id="reg-github" maxlength="128" placeholder="https://github.com/you">
+            </div>
+            <div class="row">
+                <span><i class="required">*</i>邮箱地址</span>
+                <input type="text" name="reg-email" id="reg-email" maxlength="128">
+            </div>
+            <div class="row">
+                <button id="registerSubmit" onclick="register()">注册</button>
+            </div>
+            <div class="row switch-row">
+                <a href="javascript:;" onclick="showLogin()">已有账号？返回登录</a>
+            </div>
         </div>
     </div>
     <script src="js/jquery.min.js"></script>
@@ -79,6 +109,74 @@
                         }
                         alert("登录失败");
                     }
+            });
+        }
+
+        function showRegister() {
+            $("#login-dialog").hide();
+            $("#register-dialog").show();
+        }
+
+        function showLogin() {
+            $("#register-dialog").hide();
+            $("#login-dialog").show();
+        }
+
+        function register() {
+            //参数校验,与后端UserRegisterRequest保持一致
+            let username = $.trim($("#reg-username").val());
+            let password = $("#reg-password").val();
+            let github = $.trim($("#reg-github").val());
+            let email = $.trim($("#reg-email").val());
+
+            if (username.length < 2 || username.length > 10) {
+                alert("用户名长度在2到10个字符之间");
+                return;
+            }
+            if (password.length < 6 || password.length > 20) {
+                alert("密码长度在6到20个字符之间");
+                return;
+            }
+            if (email.length == 0) {
+                alert("邮箱地址不能为空");
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("邮箱地址格式不正确");
+                return;
+            }
+            if (github.length != 0 && !/^https?:\/\/\S+$/.test(github)) {
+                alert("GitHub地址需以http://或https://开头");
+                return;
+            }
+
+            $.ajax({
+                type: "post",
+                url: "/user/register",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    userName: username,
+                    password: password,
+                    githubUrl: github,
+                    email: email
+                }),
+                success: function(result) {
+                    //注册成功后后端直接返回令牌,这里与登录保持同一套存储key
+                    if (result != null && result.code == 200 && result.data != null) {
+                        let response = result.data;
+                        localStorage.setItem("user_token", response.token);
+                        localStorage.setItem("login_userid", response.userId);
+                        location.href = "blog_list.html";
+                    } else {
+                        alert(result && result.errorMessage ? result.errorMessage : "注册失败");
+                    }
+                },
+                error: function(xhr) {
+                    //400的参数校验错误由common.js的全局ajaxError统一提示,这里只兜底其它异常
+                    if (xhr.status != 400) {
+                        alert("注册失败,请稍后重试");
+                    }
+                }
             });
         }
     </script>

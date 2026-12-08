@@ -3,6 +3,7 @@ package com.example.springblogdemo.service;
 import com.example.springblogdemo.pojo.dataobject.UserInfo;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.springblogdemo.pojo.request.UserLoginRequest;
+import com.example.springblogdemo.pojo.request.UserRegisterRequest;
 import com.example.springblogdemo.pojo.response.UserInfoResponse;
 import com.example.springblogdemo.pojo.response.UserLoginResponse;
 import jakarta.validation.constraints.Min;
@@ -16,6 +17,11 @@ import jakarta.validation.constraints.NotNull;
 public interface UserInfoService extends IService<UserInfo> {
 
     UserLoginResponse login(UserLoginRequest userLoginRequest);
+
+    /***
+     * 注册用户,成功后直接签发令牌
+     */
+    UserLoginResponse register(UserRegisterRequest userRegisterRequest);
 
     UserInfoResponse getUserInfo(@NotNull(message = "用户ID不能为空") Integer userId);
 

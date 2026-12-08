@@ -1,6 +1,7 @@
 package com.example.springblogdemo.controller;
 
 import com.example.springblogdemo.pojo.request.UserLoginRequest;
+import com.example.springblogdemo.pojo.request.UserRegisterRequest;
 import com.example.springblogdemo.pojo.response.UserInfoResponse;
 import com.example.springblogdemo.pojo.response.UserLoginResponse;
 import com.example.springblogdemo.service.UserInfoService;
@@ -23,6 +24,13 @@ public class UserController {
     public UserLoginResponse login(@Validated @RequestBody UserLoginRequest userLoginRequest) {//@Validated启动UserLoginRequest的参数校验逻辑
         log.info("用户登录:{}", userLoginRequest.getUserName());
         return userInfoService.login(userLoginRequest);
+    }
+    @PostMapping("/register")
+    public UserLoginResponse register(@Validated @RequestBody UserRegisterRequest userRegisterRequest) {
+        log.info("用户注册请求:userName:{},email:{}", userRegisterRequest.getUserName(), userRegisterRequest.getEmail());
+        UserLoginResponse response = userInfoService.register(userRegisterRequest);
+        log.info("用户注册完成,userId:{},userName:{}", response.getUserId(), userRegisterRequest.getUserName());
+        return response;
     }
     @GetMapping("/getUserInfo")
     public UserInfoResponse getUserInfo(@NotNull(message = "用户ID不能为空")@Min(value = 1, message = "用户ID不能小于1") Integer userId){

@@ -35,6 +35,11 @@ public class UserInfo {
     private String githubUrl;
 
     /**
+     * 邮箱
+     */
+    private String email;
+
+    /**
      * 
      */
     private Integer deleteFlag;
