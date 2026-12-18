@@ -1,0 +1,2 @@
+org.example.common.config.RedisConfig
+org.example.common.config.MailConfig
